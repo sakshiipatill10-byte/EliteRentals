@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Room Rental Form</title>
+    <link rel="stylesheet" href="../css/sell.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            margin: 0;
+        }
+
+        form {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            width: 60%;
+            max-width: 900px;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        label {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        input[type="file"] {
+            padding: 10px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: #4CAF50;
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #4CAF50;
+            outline: none;
+        }
+
+
+
+        input[type="number"]::-webkit-outer-spin-button,
+        input[type="number"]::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        #photoPreview img {
+            width: 100px;
+            height: 100px;
+            margin: 5px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        #photoPreview {
+            display: flex;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 15px;
+        }
+
+        .form-group .row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .form-group .row > div {
+            flex: 1;
+        }
+        
+        .form-group label {
+            margin-bottom: 5px;
+        }
+
+    </style>
+</head>
+<body>
+    <form id="rentalForm" method="POST" enctype="multipart/form-data" action="submit_rental_form.php">
+        <h1>Room Rental Form</h1>
+        
+        <div class="form-group">
+            <label for="apartmentName">Apartment Name:</label>
+            <input type="text" id="apartmentName" name="apartmentName" required>
+        </div>
+
+        <div class="form-group row">
+            <div>
+                <label for="totalFloors">Total Floors:</label>
+                <input type="number" id="totalFloors" name="totalFloors" required>
+            </div>
+            <div>
+                <label for="totalTowers">Total Towers:</label>
+                <input type="number" id="totalTowers" name="totalTowers" required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="flatNumber">Flat Number:</label>
+            <input type="text" id="flatNumber" name="flatNumber" required>
+        </div>
+
+        <div class="form-group">
+            <label for="squareFeet">Square Feet:</label>
+            <input type="number" id="squareFeet" name="squareFeet" required>
+        </div>
+
+        <div class="form-group">
+            <label for="furnishingType">Furnishing Type:</label>
+            <select id="furnishingType" name="furnishingType" required>
+                <option value="Fully Furnished">Fully Furnished</option>
+                <option value="Semi Furnished">Semi Furnished</option>
+                <option value="Unfurnished">Unfurnished</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="bhkType">BHK Type:</label>
+            <input type="text" id="bhkType" name="bhkType" required>
+        </div>
+
+        <div class="form-group">
+            <label for="yearOfConstruction">Year Of Construction:</label>
+            <input type="number" id="yearOfConstruction" name="yearOfConstruction" required>
+        </div>
+
+        <div class="form-group">
+            <label for="noOfUnits">Number Of Units:</label>
+            <input type="number" id="noOfUnits" name="noOfUnits" required>
+        </div>
+
+        <div class="form-group">
+            <label for="locationLink">Location Link:</label>
+            <input type="text" id="locationLink" name="locationLink" required>
+        </div>
+
+        <div class="form-group">
+            <label for="facing">Facing:</label>
+            <input type="text" id="facing" name="facing" required>
+        </div>
+
+        <div class="form-group">
+            <label for="parking">Parking:</label>
+            <select id="parking" name="parking" required>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="houseAmenities">House Amenities:</label>
+            <textarea id="houseAmenities" name="houseAmenities" rows="3" required></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="societyAmenities">Society Amenities:</label>
+            <textarea id="societyAmenities" name="societyAmenities" rows="3" required></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="tenantPreference">Tenant Preference:</label>
+            <select id="tenantPreference" name="tenantPreference" required>
+                <option value="Boys">Boys</option>
+                <option value="Girls">Girls</option>
+                <option value="Family">Family</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="rent">Rent:</label>
+            <input type="number" id="rent" name="rent" required>
+        </div>
+
+        <div class="form-group">
+            <label for="securityDeposite">Security Deposit:</label>
+            <input type="number" id="securityDeposite" name="securityDeposite" required>
+        </div>
+
+        <div class="form-group">
+            <label for="waterBill">Water Bill (Tenant/Owner):</label>
+            <select id="waterBill" name="waterBill" required>
+                <option value="Tenant">Tenant</option>
+                <option value="Owner">Owner</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="maintenance">Maintenance (Tenant/Owner):</label>
+            <select id="maintenance" name="maintenance" required>
+                <option value="Tenant">Tenant</option>
+                <option value="Owner">Owner</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="noOfAttachedBathrooms">No Of Attached Bathrooms:</label>
+            <input type="number" id="noOfAttachedBathrooms" name="noOfAttachedBathrooms" required>
+        </div>
+
+        <div class="form-group">
+            <label for="noOfCommonBathrooms">No Of Common Bathrooms:</label>
+            <input type="number" id="noOfCommonBathrooms" name="noOfCommonBathrooms" required>
+        </div>
+
+        <div class="form-group">
+            <label for="photos">Upload Photos:</label>
+            <input type="file" id="photos" name="photos[]" accept="image/*" multiple>
+            <div id="photoPreview"></div>
+        </div>
+
+        <button type="submit">Submit</button>
+    </form>
+</body>
+</html>
